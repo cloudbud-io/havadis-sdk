@@ -400,8 +400,8 @@ export type SiteContentField =
   | (string & {});
 
 /**
- * A live post changed. Sent about a minute after its edits stop (at most
- * ten minutes after the first), never for a draft. Read the post again.
+ * A live post changed. Sent as soon as the change is saved, never for a
+ * draft. Read the post again.
  */
 export interface SiteContentUpdatedEvent extends SiteContentEventBase {
   event: 'content.updated';

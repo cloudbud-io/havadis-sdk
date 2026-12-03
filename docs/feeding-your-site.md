@@ -127,7 +127,7 @@ went" in `webhooks.md`. What your site reports always wins.
 ## Refresh pings (optional)
 
 When a post is published (`content.published`), edited while live
-(`content.updated`, about a minute after the edits stop) or taken down,
+(`content.updated`, as soon as the change is saved) or taken down,
 unpublished or deleted (`content.unpublished`), Havadis pings your site's
 webhook with Standard Webhooks signature headers. Verify with
 `verifyWebhook` (see `webhooks.md`) and rebuild the affected page. The signing secret is shown

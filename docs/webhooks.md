@@ -114,13 +114,15 @@ handle) with a 2xx.
 
 When anything your site shows changes on a post that is live on it (the
 text, its SEO fields, the FAQ, the cover, how the site files it), Havadis
-sends `content.updated`, whatever made the change: the dashboard, the API,
-MCP, or a rewrite by AI. Edits come in bursts, so it waits until they stop:
-about a minute after the last one, and at most ten minutes after the first.
-A draft, or a post your site holds for review, gets none.
+sends `content.updated` as soon as the change is saved, whatever made it:
+the dashboard, the API, MCP, or a rewrite by AI. Changes saved before the
+ping goes out travel in it together. A draft, or a post your site holds for
+review, gets none.
 
 Handle it like `content.published`: read the post again and rebuild its
-page. A receiver that does not know the event answers 2xx and keeps the old
+page. Read it fresh: the public feed lets a copy be cached for 60 seconds,
+so skip any cache in front of it. The ping's `updatedAt` is the version to
+expect. A receiver that does not know the event answers 2xx and keeps the old
 page until the next publish. Answering with `{ status, url }` works as for
 a publish (below). Deleting a live post in Havadis sends
 `content.unpublished`.
