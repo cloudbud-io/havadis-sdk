@@ -13,8 +13,8 @@ peer dependency).
    is how Havadis knows every post's address; see
    [Where your posts live](#where-your-posts-live).
 3. Optional: a webhook receiver at `/api/webhooks/havadis` on the same
-   domain, if pages must refresh the moment a post is published
-   ([Refresh pings](#refresh-pings-optional)).
+   domain, if pages must refresh the moment a post is published, edited
+   or taken down ([Refresh pings](#refresh-pings-optional)).
 
 Each value is set once: the domain on the connection, the path in your
 code (or the brand's post-URL pattern, for a path Google has not seen yet).
@@ -39,7 +39,10 @@ for await (const item of scope.contents.list({ status: 'published' })) {
     meta: detail.seo_metadata,          // <title>, description, keywords
     faq: detail.aeo_metadata.faq_items, // FAQPage section
     jsonLd: detail.geo_metadata.structured_data, // embed as-is
-    cover: detail.cover_image_url && `${covers}/${detail.id}/cover`,
+    // Keep the `?v=`: it changes with the cover, so a new cover is a new URL.
+    cover:
+      detail.cover_image_url &&
+      `${covers}/${detail.id}/cover${new URL(detail.cover_image_url, 'https://api.gethavadis.co').search}`,
   });
 }
 ```
@@ -52,7 +55,11 @@ without a key, at
 `https://api.gethavadis.co/api/v1/public/brands/{brandId}/contents/{id}/cover`:
 put that straight into an `<img>` on your site. It re-signs storage access
 on every request (raw storage URLs expire within 7 days and would 403 out
-of a statically built page), so it is safe to persist.
+of a statically built page), so it is safe to persist. The feed's
+`coverImageUrl` and the API's `cover_image_url` carry `?v=`, a short
+version that changes when the cover does: keep it on the URL you store, so
+a page built after a cover change shows the new image instead of a cached
+one. The route itself ignores it.
 
 For a draft (a preview screen), download the image on your server with
 your key and serve your own copy.
@@ -68,7 +75,7 @@ key) also carries what a blog page shows around the text:
 | `language` | Output language code; `null` on posts written before it was tracked |
 | `translations` | `[{ language, slug }]`, the post's published versions in other languages, for `hreflang` |
 | `category`, `author` | Set per post; `Blog` and empty when none was set |
-| `updatedAt` | When the title, body or FAQ last changed; equals `publishedAt` until then |
+| `updatedAt` | When anything the post shows last changed (title, slug, summary, body, SEO fields, short answer, FAQ, cover, category, author, language, translations); equals `publishedAt` until then |
 | `keywords` | The post's keywords |
 | `shortAnswer`, `faq` | Filled on the single-post route only, like `bodyMarkdown` |
 
@@ -119,9 +126,11 @@ went" in `webhooks.md`. What your site reports always wins.
 
 ## Refresh pings (optional)
 
-When content is published, Havadis pings your site's webhook with
-Standard Webhooks signature headers — verify with `verifyWebhook` (see
-`webhooks.md`) and rebuild the affected page. The signing secret is shown
+When a post is published (`content.published`), edited while live
+(`content.updated`, about a minute after the edits stop) or taken down,
+unpublished or deleted (`content.unpublished`), Havadis pings your site's
+webhook with Standard Webhooks signature headers. Verify with
+`verifyWebhook` (see `webhooks.md`) and rebuild the affected page. The signing secret is shown
 once, when you connect the site; copy it then, or rotate it on the
 connection later (see "The signing secret" in `webhooks.md`).
 

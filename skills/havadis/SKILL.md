@@ -59,7 +59,9 @@ const scope = havadis.brand(brandId);
    `POST /api/webhooks/havadis` on the connected domain (the default, so
    the connection needs no webhook address) and verify with
    `verifyWebhook<SiteRefreshEvent>(rawBody, headers, whsecSecret)`
-   — Standard Webhooks v1; verify raw bytes BEFORE parsing. Use-case
+   — Standard Webhooks v1; verify raw bytes BEFORE parsing. Handle
+   `content.updated` (an edit of a live post) like `content.published`:
+   read the post again; answer 2xx to any event you do not know. Use-case
    articles arrive as `contentType: 'blog'` with `articleFormat: 'use_case'`.
 
 ## Money-safety rules (do not improvise)

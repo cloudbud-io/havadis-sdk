@@ -1,6 +1,8 @@
 # Webhooks
 
-Havadis signs outbound webhooks (site-refresh pings today) with
+Havadis tells your site when a post goes live (`content.published`),
+changes while live (`content.updated`) or leaves it (`content.unpublished`),
+and signs every delivery with
 [Standard Webhooks v1](https://www.standardwebhooks.com) headers:
 
 ```
@@ -30,7 +32,9 @@ Every custom website connection has its own `whsec_…` secret.
   receiver still holding the previous one keeps passing. The next
   rotation retires the older secret.
 - **A GitHub `repository_dispatch` address is not signed.** It carries
-  your GitHub token instead, so it has no signing secret.
+  your GitHub token instead, so it has no signing secret. Every post event
+  (published, updated, unpublished) arrives as `havadis_publish`, so the
+  workflow that rebuilds your site on a publish rebuilds it on an edit too.
 
 ## Verifying
 
@@ -49,10 +53,17 @@ app.post('/api/webhooks/havadis', express.raw({ type: '*/*' }), (req, res) => {
       req.headers,
       process.env.HAVADIS_WEBHOOK_SECRET!,
     );
-    // A test from the dashboard only proves the address and the secret.
-    if (event.event === 'webhook.test') return res.sendStatus(204);
-    // { event: 'content.published', contentId, contentType, articleFormat, slug, title }
-    refreshPost(event.slug);
+    switch (event.event) {
+      case 'content.published':
+      case 'content.updated':
+        refreshPost(event.slug); // read the post again, e.g. contents.get(event.contentId)
+        break;
+      case 'content.unpublished':
+        removePost(event.slug);
+        break;
+      // webhook.test only proves the address and the secret; an event you
+      // do not know gets a 2xx too.
+    }
     res.sendStatus(204);
   } catch (err) {
     if (err instanceof WebhookVerificationError) return res.sendStatus(401);
@@ -77,24 +88,42 @@ Rules the verifier enforces for you:
 
 Havadis does not retry a failed delivery; the failure shows on the
 connection row in the dashboard. The same post can still arrive again (for
-example, published again after an unpublish), and every delivery has a new
-`webhook-id`. Make the handler safe to run twice for the same
-`contentId`: refreshing a page again is harmless.
+example, published again after an unpublish, or edited twice), and every
+delivery has a new `webhook-id`. Make the handler safe to run twice for the
+same `contentId`: refreshing a page again is harmless.
 
 ## Payload
 
 | Field | Notes |
 | --- | --- |
-| `event` | `content.published`, `content.unpublished` or `webhook.test` |
+| `event` | `content.published`, `content.updated`, `content.unpublished` or `webhook.test` |
 | `contentId` | Stable id; fetch the content with `contents.get(contentId)` |
 | `contentType` | `blog`, `linkedin`, … |
 | `articleFormat` | `use_case` for a use-case article (a blog), else `null` |
 | `slug` | The path your site serves it under |
-| `title` | `content.published` only |
+| `title` | `content.published` and `content.updated` |
+| `updatedAt` | `content.updated` only: the feed's `updatedAt` for the post after the change |
+| `changedFields` | `content.updated` only: what changed, by feed field name (`title`, `slug`, `summary`, `body`, `metaTitle`, `metaDescription`, `keywords`, `shortAnswer`, `faq`, `cover`, `category`, `author`, `language`, `translations`). A hint: read the whole post |
+| `previousSlug` | `content.updated` only, when the change moved the post from this slug |
 
 `webhook.test` is sent by the **Send test** button on your site's
 connection and carries only `sentAt`. Answer it (and any event you do not
 handle) with a 2xx.
+
+## Edits of a live post
+
+When anything your site shows changes on a post that is live on it (the
+text, its SEO fields, the FAQ, the cover, how the site files it), Havadis
+sends `content.updated`, whatever made the change: the dashboard, the API,
+MCP, or a rewrite by AI. Edits come in bursts, so it waits until they stop:
+about a minute after the last one, and at most ten minutes after the first.
+A draft, or a post your site holds for review, gets none.
+
+Handle it like `content.published`: read the post again and rebuild its
+page. A receiver that does not know the event answers 2xx and keeps the old
+page until the next publish. Answering with `{ status, url }` works as for
+a publish (below). Deleting a live post in Havadis sends
+`content.unpublished`.
 
 ## Where the webhook goes
 
@@ -126,7 +155,7 @@ performance from the first day.
 If your site gives posts addresses of its own, tell Havadis; what your
 site reports always wins over the built address.
 
-**At once:** answer `content.published` with JSON:
+**At once:** answer `content.published` (or `content.updated`) with JSON:
 
 ```ts
 // Published right away:

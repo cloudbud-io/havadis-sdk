@@ -56,8 +56,9 @@ for await (const item of havadis.brand(brandId).contents.list({ status: 'publish
 
 ## Webhooks
 
-Havadis signs site-refresh pings with
-[Standard Webhooks](https://www.standardwebhooks.com) headers:
+Havadis tells your site when a post is published, edited while live or
+taken down (`content.published`, `content.updated`, `content.unpublished`),
+signed with [Standard Webhooks](https://www.standardwebhooks.com) headers:
 
 ```ts
 import { verifyWebhook } from '@havadis/sdk';
