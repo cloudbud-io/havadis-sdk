@@ -357,17 +357,68 @@ export interface Credits {
   daily_credit_cap: number;
 }
 
-/** A post went live on, or was taken off, the channel your site serves. */
-export interface SiteContentEvent {
-  event: 'content.published' | 'content.unpublished';
+/** What every event about one post names it by. */
+interface SiteContentEventBase {
   contentId: string;
   contentType: string;
   /** A blog's article format (`use_case`); null on everything else. */
   articleFormat: ArticleFormat | null;
+  /** The path your site serves the post under. */
   slug: string;
-  /** Sent with `content.published`. */
-  title?: string;
 }
+
+/** A post went live on the channel your site serves. */
+export interface SiteContentPublishedEvent extends SiteContentEventBase {
+  event: 'content.published';
+  title: string;
+}
+
+/** A post was taken off the channel your site serves, or deleted. */
+export interface SiteContentUnpublishedEvent extends SiteContentEventBase {
+  event: 'content.unpublished';
+}
+
+/**
+ * A field of a post your site shows, by its public feed name. A field added
+ * later arrives as a string you do not know; treat it like any change.
+ */
+export type SiteContentField =
+  | 'title'
+  | 'slug'
+  | 'summary'
+  | 'body'
+  | 'metaTitle'
+  | 'metaDescription'
+  | 'keywords'
+  | 'shortAnswer'
+  | 'faq'
+  | 'cover'
+  | 'category'
+  | 'author'
+  | 'language'
+  | 'translations'
+  | (string & {});
+
+/**
+ * A live post changed. Sent about a minute after its edits stop (at most
+ * ten minutes after the first), never for a draft. Read the post again.
+ */
+export interface SiteContentUpdatedEvent extends SiteContentEventBase {
+  event: 'content.updated';
+  title: string;
+  /** The public feed's `updatedAt` for the post after the change, ISO-8601. */
+  updatedAt: string;
+  /** What changed since your site was last told. A hint: read the whole post. */
+  changedFields: SiteContentField[];
+  /** The slug your site knew, when the change moved the post to a new one. */
+  previousSlug?: string;
+}
+
+/** An event about one post. */
+export type SiteContentEvent =
+  | SiteContentPublishedEvent
+  | SiteContentUnpublishedEvent
+  | SiteContentUpdatedEvent;
 
 /**
  * Sent by the dashboard's "Send test" button. Answer it with a 2xx and

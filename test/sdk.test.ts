@@ -5,7 +5,12 @@ import { waitForJob, waitForTopicRun } from '../src/core/poller.js';
 import { paginate } from '../src/core/pagination.js';
 import { JobFailedError, TopicRunFailedError } from '../src/core/errors.js';
 import type { Transport } from '../src/core/transport.js';
-import type { Job, KeysetPage, TopicRun } from '../src/types.js';
+import type {
+  Job,
+  KeysetPage,
+  SiteRefreshEvent,
+  TopicRun,
+} from '../src/types.js';
 import { createHmac } from 'node:crypto';
 
 const API_KEY = `havadis_abcd1234_${'s'.repeat(32)}`;
@@ -299,6 +304,32 @@ describe('verifyWebhook (Standard Webhooks v1)', () => {
       { now },
     );
     expect(out.event).toBe('content.published');
+  });
+
+  it('types an edit of a live post apart from a publish', () => {
+    const update = JSON.stringify({
+      event: 'content.updated',
+      contentId: 'c1',
+      contentType: 'blog',
+      articleFormat: null,
+      slug: 'rutin',
+      title: 'Rutin',
+      updatedAt: '2026-12-03T12:31:18.000Z',
+      changedFields: ['body', 'cover'],
+    });
+    const event = verifyWebhook<SiteRefreshEvent>(
+      update,
+      {
+        'webhook-id': 'msg_2',
+        'webhook-timestamp': ts,
+        'webhook-signature': `v1,${sign('msg_2', ts, update)}`,
+      },
+      secret,
+      { now },
+    );
+    if (event.event !== 'content.updated') throw new Error(event.event);
+    expect(event.changedFields).toContain('cover');
+    expect(event.previousSlug).toBeUndefined();
   });
 
   it('accepts when ANY of several signatures matches (secret rotation)', () => {
