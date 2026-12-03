@@ -75,7 +75,7 @@ key) also carries what a blog page shows around the text:
 | `language` | Output language code; `null` on posts written before it was tracked |
 | `translations` | `[{ language, slug }]`, the post's published versions in other languages, for `hreflang` |
 | `category`, `author` | Set per post; `Blog` and empty when none was set |
-| `updatedAt` | When anything the post shows last changed (title, slug, summary, body, SEO fields, short answer, FAQ, cover, category, author, language, translations); equals `publishedAt` until then |
+| `updatedAt` | When anything the post shows last changed (title, slug, summary, body, SEO fields, short answer, FAQ, cover, category, author, language, translations); equals `publishedAt` until then. Adding internal links to the post leaves it as it was |
 | `keywords` | The post's keywords |
 | `shortAnswer`, `faq` | Filled on the single-post route only, like `bodyMarkdown` |
 

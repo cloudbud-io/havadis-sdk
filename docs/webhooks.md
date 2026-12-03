@@ -35,6 +35,9 @@ Every custom website connection has its own `whsec_…` secret.
   your GitHub token instead, so it has no signing secret. Every post event
   (published, updated, unpublished) arrives as `havadis_publish`, so the
   workflow that rebuilds your site on a publish rebuilds it on an edit too.
+  The **Send test** button sends `havadis_test`: list only
+  `havadis_publish` in the workflow's `types` so a test does not rebuild
+  the site.
 
 ## Verifying
 
@@ -102,7 +105,7 @@ same `contentId`: refreshing a page again is harmless.
 | `articleFormat` | `use_case` for a use-case article (a blog), else `null` |
 | `slug` | The path your site serves it under |
 | `title` | `content.published` and `content.updated` |
-| `updatedAt` | `content.updated` only: the feed's `updatedAt` for the post after the change |
+| `updatedAt` | `content.updated` only: the feed's `updatedAt` for the post after the change (an internal-link pass leaves it as it was) |
 | `changedFields` | `content.updated` only: what changed, by feed field name (`title`, `slug`, `summary`, `body`, `metaTitle`, `metaDescription`, `keywords`, `shortAnswer`, `faq`, `cover`, `category`, `author`, `language`, `translations`). A hint: read the whole post |
 | `previousSlug` | `content.updated` only, when the change moved the post from this slug |
 
@@ -119,12 +122,33 @@ the dashboard, the API, MCP, or a rewrite by AI. Changes saved before the
 ping goes out travel in it together. A draft, or a post your site holds for
 review, gets none.
 
+```json
+{
+  "event": "content.updated",
+  "contentId": "64f1c2a9e4b0a1b2c3d4e5f6",
+  "contentType": "blog",
+  "articleFormat": null,
+  "slug": "new-slug",
+  "title": "The post's title after the change",
+  "updatedAt": "2026-12-03T17:43:31.779Z",
+  "changedFields": ["title", "slug", "body"],
+  "previousSlug": "old-slug"
+}
+```
+
 Handle it like `content.published`: read the post again and rebuild its
 page. Read it fresh: the public feed lets a copy be cached for 60 seconds,
-so skip any cache in front of it. The ping's `updatedAt` is the version to
-expect. A receiver that does not know the event answers 2xx and keeps the old
-page until the next publish. Answering with `{ status, url }` works as for
-a publish (below). Deleting a live post in Havadis sends
+so skip any cache in front of it. When `previousSlug` is there, the post
+moved: rebuild the new path and retire (or redirect) the old one.
+
+Havadis also edits live posts itself: when it links a post to newer posts
+on your site (internal links), your site gets `content.updated` with
+`changedFields: ["body"]`, and `updatedAt` stays as it was, since the
+article itself was not revised.
+
+A receiver that does not know the event answers 2xx and keeps the old page
+until the next publish. Answering with `{ status, url }` works as for a
+publish (below). Deleting a live post in Havadis sends
 `content.unpublished`.
 
 ## Where the webhook goes

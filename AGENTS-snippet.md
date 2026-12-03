@@ -26,5 +26,7 @@ published here as a snippet on purpose: agents read your repo root, not
   them with `contents.reportSitePublication`.
 - A Havadis webhook receiver, if any, lives at
   `POST /api/webhooks/havadis` on the connected domain, so the connection
-  needs no webhook address.
+  needs no webhook address. It verifies with `verifyWebhook`, handles
+  `content.updated` (an edit of a live post) like `content.published` by
+  reading the post again, and answers 2xx to any event it does not know.
 ```

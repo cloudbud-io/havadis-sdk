@@ -406,7 +406,10 @@ export type SiteContentField =
 export interface SiteContentUpdatedEvent extends SiteContentEventBase {
   event: 'content.updated';
   title: string;
-  /** The public feed's `updatedAt` for the post after the change, ISO-8601. */
+  /**
+   * The public feed's `updatedAt` for the post after the change, ISO-8601.
+   * An internal-link pass changes the body but leaves it as it was.
+   */
   updatedAt: string;
   /** What changed since your site was last told. A hint: read the whole post. */
   changedFields: SiteContentField[];
