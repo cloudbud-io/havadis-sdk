@@ -89,11 +89,15 @@ Rules the verifier enforces for you:
 
 ## Idempotent handling
 
-Havadis does not retry a failed delivery; the failure shows on the
-connection row in the dashboard. The same post can still arrive again (for
-example, published again after an unpublish, or edited twice), and every
-delivery has a new `webhook-id`. Make the handler safe to run twice for the
-same `contentId`: refreshing a page again is harmless.
+When your site cannot take a `content.published` for a reason that may
+pass (no answer within 10 seconds, `408`, `429` or a `5xx`), Havadis sends
+it again 2, 10 and 60 minutes later, with the `webhook-id` of the first
+try. Other events, and other failures (`401`, `403`, `404`, a redirect),
+are not sent again; the failure shows on the connection row in the
+dashboard. The same post can still arrive again as a new event (for
+example, published again after an unpublish, or edited twice), with a new
+`webhook-id`. Make the handler safe to run twice for the same `contentId`:
+refreshing a page again is harmless.
 
 ## Payload
 
