@@ -89,12 +89,16 @@ Rules the verifier enforces for you:
 
 ## Idempotent handling
 
-When your site cannot take a `content.published` for a reason that may
-pass (no answer within 10 seconds, `408`, `429` or a `5xx`), Havadis sends
-it again 2, 10 and 60 minutes later, with the `webhook-id` of the first
-try. Other events, and other failures (`401`, `403`, `404`, a redirect),
-are not sent again; the failure shows on the connection row in the
-dashboard. The same post can still arrive again as a new event (for
+When your site cannot take a `content.published`, `content.updated` or
+`content.unpublished` for a reason that may pass (no answer within 10
+seconds, `408`, `429` or a `5xx`), Havadis sends it again 2, 10 and 60
+minutes later, with the `webhook-id` of the first try. A `content.updated`
+that a newer change joins in the meantime goes out under a new
+`webhook-id`, and its `changedFields` names both changes. A retry that no
+longer holds is dropped: the publish of a post unpublished since, or the
+unpublish of a post published again. Other failures (`401`, `403`, `404`,
+a redirect) are not sent again; the failure shows on the connection row in
+the dashboard. The same post can still arrive again as a new event (for
 example, published again after an unpublish, or edited twice), with a new
 `webhook-id`. Make the handler safe to run twice for the same `contentId`:
 refreshing a page again is harmless.
@@ -124,7 +128,8 @@ text, its SEO fields, the FAQ, the cover, how the site files it), Havadis
 sends `content.updated` as soon as the change is saved, whatever made it:
 the dashboard, the API, MCP, or a rewrite by AI. Changes saved before the
 ping goes out travel in it together. A draft, or a post your site holds for
-review, gets none.
+review, gets none. One your site could not take is sent again (see
+[Idempotent handling](#idempotent-handling)).
 
 ```json
 {
