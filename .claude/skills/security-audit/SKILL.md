@@ -25,16 +25,4 @@ One row per verified finding and one sentence per cell. No generic advice that i
 Don't change code unless the user asks. When fixing, use the project's existing patterns (validators, guards, middleware, error types) and add a test that proves the fix.
 
 ## Commits
-When you fix findings, commit each fix on its own, following the team git rule:
-- Subject: `fix(scope): summary` in imperative mood, lowercase after the colon, no trailing period, about 72 characters max. Describe the corrected behavior.
-- Body: one or two lines stating the vulnerability and its impact, with concrete facts. No file lists, no narration. The test that proves the fix goes in the same commit.
-- No `Co-Authored-By` or other AI attribution lines; the developer is the only author. Never push.
-
-Example:
-
-```
-fix(brands): check brand ownership before returning reports
-
-Any signed-in user could read another tenant's reports by changing
-the brand id in the URL.
-```
+When you fix findings, follow the team git rule: one `fix` commit per finding, with the test that proves it. The body states the vulnerability and its impact.

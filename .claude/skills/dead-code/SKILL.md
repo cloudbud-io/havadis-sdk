@@ -30,12 +30,7 @@ Present the list (item, location, evidence) and wait for confirmation, unless th
 - Run lint, type check, build, and tests, and fix anything that broke.
 
 ## Commits
-Commit as you go, one logical change per commit, following the team git rule:
-- Subject: `refactor(scope): remove …` (`chore` for tooling and config), imperative, lowercase after the colon, no trailing period, about 72 characters max. Group removals that belong together into one commit.
-- Body only when the subject isn't enough: one to four lines on why it was dead, with concrete facts. No file lists, no narration.
-- No `Co-Authored-By` or other AI attribution lines; the developer is the only author. Never push.
-
-Example: `refactor(api-keys): remove the unused single-key helpers`
+Follow the team git rule. Use `refactor` for code and `chore` for tooling and config, and group removals that belong together into one commit.
 
 ## Output
 Short lists, one line per item, no narration: removed items (file and symbol), items kept with the reason, verification results.
