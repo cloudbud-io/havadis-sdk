@@ -6,9 +6,9 @@ description: Use when integrating a codebase with the Havadis content API — ge
 # Havadis API & SDK
 
 Havadis generates brand-aware content (blog, LinkedIn, Instagram,
-Pinterest, X, viral, ad creatives) and this surface lets a backend drive
-it: create generation jobs, read the results (drafts included), publish
-to the customer's site, discover topics.
+Pinterest, X) and this surface lets a backend drive it: create generation
+jobs, read the results (drafts included), publish to the customer's site,
+discover topics.
 
 ## Ground rules
 

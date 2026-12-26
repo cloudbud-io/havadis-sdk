@@ -759,7 +759,7 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": {
-                    contentTypes: ("blog" | "linkedin" | "instagram" | "pinterest" | "x_thread" | "viral_content" | "ad_creative")[];
+                    contentTypes: ("blog" | "linkedin" | "instagram" | "pinterest" | "x_thread")[];
                     brief: string;
                     /** @default [] */
                     styleUrls?: string[];
@@ -782,19 +782,6 @@ export interface operations {
                     origin?: ("manual" | "search_console" | "meta_ads") | null;
                     /** @default null */
                     recreatedFromJobId?: string | null;
-                    /** @default null */
-                    viralOptions?: {
-                        mediums: ("image" | "video")[];
-                        conceptCount: number;
-                    } | null;
-                    /** @default null */
-                    adOptions?: {
-                        /** @enum {string} */
-                        objective: "awareness" | "consideration" | "conversion";
-                        conceptCount: number;
-                        /** @default null */
-                        directive?: string | null;
-                    } | null;
                     /** @default false */
                     generateCoverImage?: boolean;
                     /** @default null */
@@ -832,7 +819,7 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": {
-                    contentTypes: ("blog" | "linkedin" | "instagram" | "pinterest" | "x_thread" | "viral_content" | "ad_creative")[];
+                    contentTypes: ("blog" | "linkedin" | "instagram" | "pinterest" | "x_thread")[];
                 };
             };
         };
@@ -906,9 +893,9 @@ export interface operations {
             content: {
                 "application/json": {
                     /** @enum {string} */
-                    language?: "en" | "tr" | "de" | "fr" | "es" | "it" | "pt" | "nl" | "ar" | "ja" | "ko" | "zh";
+                    language?: "en" | "tr" | "de" | "fr" | "es" | "it" | "pt" | "nl" | "ru" | "ar" | "ja" | "ko" | "zh";
                     /** @enum {string} */
-                    contentType?: "blog" | "linkedin" | "instagram" | "pinterest" | "x_thread" | "viral_content" | "ad_creative";
+                    contentType?: "blog" | "linkedin" | "instagram" | "pinterest" | "x_thread";
                     targetPersonaId?: string | null;
                     /** @default false */
                     generateCoverImage?: boolean;
@@ -916,19 +903,16 @@ export interface operations {
                     coverImageReferenceUrl?: string | null;
                     /** @default null */
                     coverStyleTemplateKey?: ("editorial_photo" | "minimal_3d" | "flat_illustration" | "gradient_abstract" | "soft_pastel" | "organic_natural" | "cinematic_moody" | "neon_tech") | null;
-                    /** @default null */
-                    viralOptions?: {
-                        mediums: ("image" | "video")[];
-                        conceptCount: number;
-                    } | null;
-                    /** @default null */
-                    adOptions?: {
-                        /** @enum {string} */
-                        objective: "awareness" | "consideration" | "conversion";
-                        conceptCount: number;
-                        /** @default null */
-                        directive?: string | null;
-                    } | null;
+                    /**
+                     * @deprecated
+                     * @description Retired. Accepted and ignored.
+                     */
+                    viralOptions?: unknown;
+                    /**
+                     * @deprecated
+                     * @description Retired. Accepted and ignored.
+                     */
+                    adOptions?: unknown;
                     focus?: ({
                         /** @constant */
                         source: "ai_visibility";

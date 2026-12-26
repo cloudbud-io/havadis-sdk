@@ -1218,9 +1218,7 @@
                         "linkedin",
                         "instagram",
                         "pinterest",
-                        "x_thread",
-                        "viral_content",
-                        "ad_creative"
+                        "x_thread"
                       ]
                     }
                   },
@@ -1340,81 +1338,6 @@
                     "anyOf": [
                       {
                         "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "viralOptions": {
-                    "default": null,
-                    "anyOf": [
-                      {
-                        "type": "object",
-                        "properties": {
-                          "mediums": {
-                            "minItems": 1,
-                            "type": "array",
-                            "items": {
-                              "type": "string",
-                              "enum": [
-                                "image",
-                                "video"
-                              ]
-                            }
-                          },
-                          "conceptCount": {
-                            "type": "integer",
-                            "minimum": 3,
-                            "maximum": 8
-                          }
-                        },
-                        "required": [
-                          "mediums",
-                          "conceptCount"
-                        ]
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "adOptions": {
-                    "default": null,
-                    "anyOf": [
-                      {
-                        "type": "object",
-                        "properties": {
-                          "objective": {
-                            "type": "string",
-                            "enum": [
-                              "awareness",
-                              "consideration",
-                              "conversion"
-                            ]
-                          },
-                          "conceptCount": {
-                            "type": "integer",
-                            "minimum": 2,
-                            "maximum": 6
-                          },
-                          "directive": {
-                            "default": null,
-                            "anyOf": [
-                              {
-                                "type": "string",
-                                "maxLength": 2000
-                              },
-                              {
-                                "type": "null"
-                              }
-                            ]
-                          }
-                        },
-                        "required": [
-                          "objective",
-                          "conceptCount"
-                        ]
                       },
                       {
                         "type": "null"
@@ -1725,9 +1648,7 @@
                         "linkedin",
                         "instagram",
                         "pinterest",
-                        "x_thread",
-                        "viral_content",
-                        "ad_creative"
+                        "x_thread"
                       ]
                     }
                   }
@@ -1971,6 +1892,7 @@
                       "it",
                       "pt",
                       "nl",
+                      "ru",
                       "ar",
                       "ja",
                       "ko",
@@ -1984,9 +1906,7 @@
                       "linkedin",
                       "instagram",
                       "pinterest",
-                      "x_thread",
-                      "viral_content",
-                      "ad_creative"
+                      "x_thread"
                     ]
                   },
                   "targetPersonaId": {
@@ -2038,79 +1958,12 @@
                     ]
                   },
                   "viralOptions": {
-                    "default": null,
-                    "anyOf": [
-                      {
-                        "type": "object",
-                        "properties": {
-                          "mediums": {
-                            "minItems": 1,
-                            "type": "array",
-                            "items": {
-                              "type": "string",
-                              "enum": [
-                                "image",
-                                "video"
-                              ]
-                            }
-                          },
-                          "conceptCount": {
-                            "type": "integer",
-                            "minimum": 3,
-                            "maximum": 8
-                          }
-                        },
-                        "required": [
-                          "mediums",
-                          "conceptCount"
-                        ]
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
+                    "deprecated": true,
+                    "description": "Retired. Accepted and ignored."
                   },
                   "adOptions": {
-                    "default": null,
-                    "anyOf": [
-                      {
-                        "type": "object",
-                        "properties": {
-                          "objective": {
-                            "type": "string",
-                            "enum": [
-                              "awareness",
-                              "consideration",
-                              "conversion"
-                            ]
-                          },
-                          "conceptCount": {
-                            "type": "integer",
-                            "minimum": 2,
-                            "maximum": 6
-                          },
-                          "directive": {
-                            "default": null,
-                            "anyOf": [
-                              {
-                                "type": "string",
-                                "maxLength": 2000
-                              },
-                              {
-                                "type": "null"
-                              }
-                            ]
-                          }
-                        },
-                        "required": [
-                          "objective",
-                          "conceptCount"
-                        ]
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
+                    "deprecated": true,
+                    "description": "Retired. Accepted and ignored."
                   },
                   "focus": {
                     "anyOf": [

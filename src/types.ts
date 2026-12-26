@@ -125,9 +125,6 @@ export interface CreateJobParams {
   generateCoverImage?: boolean;
   coverImageReferenceUrl?: string | null;
   coverStyleTemplateKey?: string | null;
-  viralOptions?: Record<string, unknown> | null;
-  /** Ad creative runs/jobs: `{ objective, conceptCount }`; ignored for other types. */
-  adOptions?: Record<string, unknown> | null;
   /**
    * Approve a topic suggestion into this job. The server marks it approved
    * and carries over what it promised: its article format (a product-page
@@ -262,9 +259,6 @@ export interface SuggestTopicsParams {
   generateCoverImage?: boolean;
   coverImageReferenceUrl?: string | null;
   coverStyleTemplateKey?: string | null;
-  viralOptions?: Record<string, unknown> | null;
-  /** Ad creative runs/jobs: `{ objective, conceptCount }`; ignored for other types. */
-  adOptions?: Record<string, unknown> | null;
   focus?: SuggestTopicsFocus | null;
   /**
    * Brand-wide runs only: how many suggestions to generate (3-31) instead of
