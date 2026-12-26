@@ -1,8 +1,10 @@
 # @havadis/sdk
 
-Typed Node.js SDK for the [Havadis](https://gethavadis.co/?from=sdk-readme) REST API — AI
-content generation, topic discovery and publishing for your brand, from
-your own backend, cron jobs and build pipelines.
+Typed Node.js SDK for the [Havadis](https://gethavadis.co/?from=sdk-readme) REST API.
+Havadis is an AI search visibility platform: it measures where a brand
+appears on Google and in AI answers, then closes the gaps with SEO, AEO and
+GEO. Use the SDK to find topics, write content and publish it for your brand
+from your own backend, cron jobs and build pipelines.
 
 - **Server-side only.** The SDK authenticates with a secret API key; the
   `browser` export condition and a runtime guard both refuse to run where
