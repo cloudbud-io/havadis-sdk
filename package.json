@@ -1,6 +1,6 @@
 {
   "name": "@havadis/sdk",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "description": "Typed Node.js SDK for the Havadis REST API. Havadis is an AI search visibility platform: it measures where a brand appears on Google and in AI answers, then closes the gaps with SEO, AEO and GEO content.",
   "license": "MIT",
   "repository": {
