@@ -75,6 +75,9 @@ const scope = havadis.brand(brandId);
   `retryAfterSeconds`), `InsufficientCreditsError` (`requiredCredits`).
   Every key has a daily credit cap (default 50) — surface the wait, don't
   hammer.
+- `PermissionError` with code `plan_required`: the account has no active
+  plan. Stop, tell the user to start the trial or choose a plan in the
+  dashboard; reads keep working.
 
 ## Error contract
 

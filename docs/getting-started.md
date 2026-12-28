@@ -96,4 +96,5 @@ A page Havadis cannot read fails the run with
 | --- | --- | --- |
 | Plan rate limit (per minute) | `RateLimitError.retryAfterSeconds` | The SDK already retries GETs; slow your loop |
 | Daily credit cap per key (default 50) | `DailySpendCapError` | Raise it in Settings → Developer, or wait for UTC midnight |
-| Credit balance | `InsufficientCreditsError.requiredCredits` | Top up in the dashboard |
+| Credit balance | `InsufficientCreditsError.requiredCredits` | Add credits or choose a plan in the dashboard |
+| No active plan | `PermissionError` with code `plan_required` | Start the trial or choose a plan in the dashboard; reads keep working |

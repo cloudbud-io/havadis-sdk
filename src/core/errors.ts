@@ -160,6 +160,8 @@ export function errorFromEnvelope(
     case 'unauthorized':
       return new AuthenticationError(status, e, requestId);
     case 'scope_denied':
+    case 'plan_required':
+    case 'feature_locked':
     case 'forbidden':
       return new PermissionError(status, e, requestId);
     case 'brand_not_found':

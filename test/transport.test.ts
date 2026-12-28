@@ -3,6 +3,7 @@ import { FetchTransport, requestOrThrow } from '../src/core/transport.js';
 import {
   DailySpendCapError,
   NotFoundError,
+  PermissionError,
   RateLimitError,
 } from '../src/core/errors.js';
 
@@ -160,6 +161,25 @@ describe('requestOrThrow — envelope → typed errors', () => {
       return true;
     });
   });
+
+  it.each(['plan_required', 'feature_locked'])(
+    'maps %s to PermissionError and keeps the code',
+    async (code) => {
+      await expect(
+        requestOrThrow(
+          respond(403, {
+            error: { type: 'permission_error', code, message: 'no' },
+            request_id: 'req-2',
+          }) as never,
+          { method: 'POST', path: '/x' },
+        ),
+      ).rejects.toSatisfy((err: PermissionError) => {
+        expect(err).toBeInstanceOf(PermissionError);
+        expect(err.code).toBe(code);
+        return true;
+      });
+    },
+  );
 
   it('maps brand_not_found to NotFoundError and 429 fallback to RateLimitError', async () => {
     await expect(

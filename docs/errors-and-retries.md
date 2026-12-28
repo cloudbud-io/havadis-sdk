@@ -6,7 +6,7 @@ HTTP `status` and a `requestId` to quote at support.
 | Class | code(s) | Extra fields |
 | --- | --- | --- |
 | `AuthenticationError` | `unauthorized` | — |
-| `PermissionError` | `scope_denied`, `forbidden` | — |
+| `PermissionError` | `scope_denied`, `feature_locked`, `plan_required`, `forbidden` | — |
 | `NotFoundError` | `brand_not_found`, `not_found` | — |
 | `InvalidRequestError` | `invalid_request`, `api_key_limit_reached` | — |
 | `InvalidCursorError` | `invalid_cursor` | — |
@@ -17,6 +17,11 @@ HTTP `status` and a `requestId` to quote at support.
 | `IdempotencyError` | `idempotency_key_required`, `idempotency_error` | — |
 | `IdempotencyInFlightError` | `idempotency_in_flight` | `retryAfterSeconds` |
 | `ApiError` | `service_unavailable` (503, retried automatically after its `Retry-After`), `internal_error`, anything else / 5xx | — |
+
+`plan_required` means the account has no active plan: the trial has not
+started, or the trial or plan has ended. Do not retry and do not ask for a
+new key: the trial is started or a plan is chosen in the dashboard. Reads
+keep working.
 
 `JobFailedError` / `JobCancelledError` / `JobTimeoutError` come from
 `jobs.waitFor` and carry the final job snapshot.
