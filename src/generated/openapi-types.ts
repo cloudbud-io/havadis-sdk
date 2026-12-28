@@ -360,6 +360,11 @@ export interface operations {
                             slug: string;
                             plan: string;
                         };
+                        access: {
+                            /** @enum {string} */
+                            state: "trial" | "active" | "ended" | "not_started";
+                            trial_ends_at: string | null;
+                        };
                         api_key: {
                             prefix: string;
                             label: string;

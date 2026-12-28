@@ -321,8 +321,19 @@ export interface SitePublicationResult {
   edit_url: string | null;
 }
 
+/**
+ * Whether the account can produce: `trial` and `active` can; `not_started`
+ * and `ended` answer writes with 403 `plan_required`, while reads keep working.
+ */
+export type AccessState = 'trial' | 'active' | 'ended' | 'not_started';
+
 export interface Me {
   tenant: { id: string; name: string; slug: string; plan: string };
+  access: {
+    state: AccessState;
+    /** ISO-8601. Null when the account is not in its trial. */
+    trial_ends_at: string | null;
+  };
   api_key: {
     prefix: string;
     label: string;
@@ -341,8 +352,10 @@ export interface Credits {
   balance: number | null;
   is_unlimited: boolean;
   /**
-   * The part of `balance` that is trial credit on a deadline. Spent first;
-   * whatever is left is taken back at `expiring_at`.
+   * The part of `balance` on a deadline: the credits of a running trial, or
+   * dated credits an admin granted. Spent first; whatever is left is taken
+   * back at `expiring_at`. When `plan` is `none`, the balance is kept but
+   * cannot be spent.
    */
   expiring_credits: number;
   /** ISO-8601. Null when nothing is on a deadline. */
